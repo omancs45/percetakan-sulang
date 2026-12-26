@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P.S Percetakan Sulang — #PrintMudahDariRumah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .hero-gradient { background: linear-gradient(135deg, #0b2e6f 0%, #1d5bb8 55%, #2e84e6 100%); }
+
+    /* ===== 15 EFEK TRANSISI SLIDER PROMOSI ===== */
+    .promo-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+    .promo-slide.active { opacity: 1; z-index: 2; }
+
+    .fx-fade.active { animation: fxFade 0.9s ease forwards; }
+    @keyframes fxFade { from { opacity: 0; } to { opacity: 1; } }
+
+    .fx-zoom-in.active { animation: fxZoomIn 1s ease forwards; }
+    @keyframes fxZoomIn { from { opacity: 0; transform: scale(1.22); } to { opacity: 1; transform: scale(1); } }
+
+    .fx-zoom-out.active { animation: fxZoomOut 1s ease forwards; }
+    @keyframes fxZoomOut { from { opacity: 0; transform: scale(0.78); } to { opacity: 1; transform: scale(1); } }
+
+    .fx-slide-left.active { animation: fxSlideLeft 0.85s ease forwards; }
+    @keyframes fxSlideLeft { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+
+    .fx-slide-right.active { animation: fxSlideRight 0.85s ease forwards; }
+    @keyframes fxSlideRight { from { opacity: 0; transform: translateX(-100%); } to { opacity: 1; transform: translateX(0); } }
+
+    .fx-slide-up.active { animation: fxSlideUp 0.85s ease forwards; }
+    @keyframes fxSlideUp { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+
+    .fx-slide-down.active { animation: fxSlideDown 0.85s ease forwards; }
+    @keyframes fxSlideDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: translateY(0); } }
+
+    .fx-flip-x.active { animation: fxFlipX 0.95s ease forwards; transform-style: preserve-3d; }
+    @keyframes fxFlipX { from { opacity: 0; transform: perspective(900px) rotateY(90deg); } to { opacity: 1; transform: perspective(900px) rotateY(0); } }
+
+    .fx-flip-y.active { animation: fxFlipY 0.95s ease forwards; transform-style: preserve-3d; }
+    @keyframes fxFlipY { from { opacity: 0; transform: perspective(900px) rotateX(90deg); } to { opacity: 1; transform: perspective(900px) rotateX(0); } }
+
+    .fx-rotate-in.active { animation: fxRotateIn 0.95s ease forwards; }
+    @keyframes fxRotateIn { from { opacity: 0; transform: rotate(-18deg) scale(0.8); } to { opacity: 1; transform: rotate(0) scale(1); } }
+
+    .fx-blur-fade.active { animation: fxBlurFade 1s ease forwards; }
+    @keyframes fxBlurFade { from { opacity: 0; filter: blur(18px); transform: scale(1.06); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+
+    .fx-ken-burns-left.active { animation: fxKenLeft 5s ease-out forwards; }
+    @keyframes fxKenLeft { from { opacity: 0.2; transform: scale(1.05) translateX(3%); } 15% { opacity: 1; } to { opacity: 1; transform: scale(1.18) translateX(-4%); } }
+
+    .fx-ken-burns-right.active { animation: fxKenRight 5s ease-out forwards; }
+    @keyframes fxKenRight { from { opacity: 0.2; transform: scale(1.05) translateX(-3%); } 15% { opacity: 1; } to { opacity: 1; transform: scale(1.18) translateX(4%); } }
+
+    .fx-swing.active { animation: fxSwing 1s ease forwards; transform-origin: top center; }
+    @keyframes fxSwing { 0% { opacity: 0; transform: rotate(12deg); } 50% { opacity: 1; transform: rotate(-6deg); } 75% { transform: rotate(3deg); } 100% { opacity: 1; transform: rotate(0); } }
+
+    .fx-pulse-bounce.active { animation: fxPulseBounce 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes fxPulseBounce { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR (Tanpa Tombol Login Admin) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-800 to-blue-500 text-white flex items-center justify-center shadow">
+          <i data-lucide="printer" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-blue-950 text-lg leading-tight block">P.S Percetakan Sulang</span>
+          <span class="text-[11px] font-semibold text-orange-500 tracking-wide">#PrintMudahDariRumah</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#alur" class="hover:text-blue-700 transition">Cara Pesan</a>
+        <a href="#katalog" class="hover:text-blue-700 transition">Katalog Produk</a>
+        <a href="#pesan" class="hover:text-blue-700 transition">Buat Pesanan</a>
+      </nav>
+      <a href="#pesan" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold px-4 py-2 rounded-xl shadow transition">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan Sekarang
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO + KOTAK PROMOSI SLIDER -->
+  <section class="hero-gradient text-white py-14 lg:py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Kiri: Headline (Tanpa Tahap 2) -->
+      <div class="lg:col-span-6 space-y-6">
+        <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+          P.S Percetakan Sulang
+          <span class="block text-orange-400 mt-1">#PrintMudahDariRumah</span>
+        </h1>
+        <p class="text-blue-100 text-base sm:text-lg leading-relaxed max-w-xl">
+          Pesan kebutuhan cetak spanduk, stiker, undangan, brosur, kaos, hingga reklame secara online langsung dari rumah. Cepat, rapi, dan bisa dikirim atau ambil di toko.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#pesan" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
+            <i data-lucide="upload-cloud" class="w-5 h-5"></i> Buat Pesanan Online
+          </a>
+          <a href="#katalog" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur text-white font-semibold px-6 py-3.5 rounded-xl border border-white/25 transition">
+            <i data-lucide="grid" class="w-5 h-5"></i> Lihat Katalog
+          </a>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-xs text-blue-100 pt-2">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i> Dikirim ke Rumah / Ambil di Toko</span>
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="credit-card" class="w-4 h-4 text-amber-300"></i> BCA • Mandiri • QRIS</span>
+        </div>
+      </div>
+
+      <!-- Kanan: KOTAK PROMOSI (Menggantikan Order Online 24/7) -->
+      <div class="lg:col-span-6">
+        <div class="relative bg-white/15 p-3 rounded-3xl border border-white/25 shadow-2xl backdrop-blur-sm">
+          <div id="promo-box" class="relative w-full aspect-[16/10] bg-slate-900 rounded-2xl overflow-hidden shadow-inner">
+            <!-- Slide dirender via JS dari Firestore -->
+            <div class="absolute inset-0 flex items-center justify-center text-white/70 text-sm">Memuat promosi...</div>
+          </div>
+          <!-- Caption & Indikator -->
+          <div class="flex items-center justify-between px-2 pt-3 text-xs text-white/90">
+            <span id="promo-caption" class="font-semibold truncate pr-2">Promo P.S Percetakan Sulang</span>
+            <div id="promo-dots" class="flex items-center gap-1.5 shrink-0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUR PEMESANAN 5 LANGKAH -->
+  <section id="alur" class="py-14 bg-white border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-orange-500">Cara Kerja</span>
+        <h2 class="text-3xl font-extrabold text-blue-950 mt-1">Alur Pemesanan Mudah</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-3"><i data-lucide="user-check" class="w-6 h-6"></i></div>
+          <h3 class="font-bold text-sm text-blue-950">1. Isi Data</h3>
+          <p class="text-xs text-slate-500 mt-1">Nama, WhatsApp & alamat</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-3"><i data-lucide="shirt" class="w-6 h-6"></i></div>
+          <h3 class="font-bold text-sm text-blue-950">2. Pilih Produk</h3>
+          <p class="text-xs text-slate-500 mt-1">Dari 4 kategori cetak</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-3"><i data-lucide="upload-cloud" class="w-6 h-6"></i></div>
+          <h3 class="font-bold text-sm text-blue-950">3. Upload Desain</h3>
+          <p class="text-xs text-slate-500 mt-1">JPG, PNG, PDF, AI, CDR</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3"><i data-lucide="credit-card" class="w-6 h-6"></i></div>
+          <h3 class="font-bold text-sm text-blue-950">4. Checkout & Bayar</h3>
+          <p class="text-xs text-slate-500 mt-1">BCA, Mandiri, atau QRIS</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center col-span-2 sm:col-span-1">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-3"><i data-lucide="truck" class="w-6 h-6"></i></div>
+          <h3 class="font-bold text-sm text-blue-950">5. Kirim / Diambil</h3>
+          <p class="text-xs text-slate-500 mt-1">Ke rumah atau di toko</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG 4 KATEGORI UTAMA -->
+  <section id="katalog" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-orange-500">Katalog Layanan</span>
+        <h2 class="text-3xl font-extrabold text-blue-950 mt-1">Pilih Produk Percetakan</h2>
+        <p class="text-sm text-slate-500 mt-2">Diperbarui secara real-time langsung dari sistem kami.</p>
+      </div>
+
+      <!-- Filter Tab 4 Kategori -->
+      <div id="category-tabs" class="flex flex-wrap justify-center gap-2 mb-10">
+        <button data-cat="SEMUA" class="cat-btn bg-blue-900 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition">Semua</button>
+        <button data-cat="Digital Print Outdoor" class="cat-btn bg-white text-slate-700 border border-slate-200 hover:border-blue-400 px-4 py-2 rounded-xl text-sm font-semibold transition">Digital Print Outdoor</button>
+        <button data-cat="Digital Print Indoor" class="cat-btn bg-white text-slate-700 border border-slate-200 hover:border-blue-400 px-4 py-2 rounded-xl text-sm font-semibold transition">Digital Print Indoor</button>
+        <button data-cat="Percetakan" class="cat-btn bg-white text-slate-700 border border-slate-200 hover:border-blue-400 px-4 py-2 rounded-xl text-sm font-semibold transition">Percetakan</button>
+        <button data-cat="Reklame" class="cat-btn bg-white text-slate-700 border border-slate-200 hover:border-blue-400 px-4 py-2 rounded-xl text-sm font-semibold transition">Reklame</button>
+      </div>
+
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="col-span-full text-center py-12 text-slate-400 text-sm">Memuat katalog produk...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULIR BUAT PESANAN ONLINE (Tampil Langsung di Halaman Utama) -->
+  <section id="pesan" class="py-16 bg-white border-t border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-orange-500">Formulir Interaktif</span>
+        <h2 class="text-3xl font-extrabold text-blue-950 mt-1">Buat Pesanan Online</h2>
+        <p class="text-sm text-slate-500 mt-2 max-w-xl mx-auto">Pesanan Anda akan langsung tercatat di sistem admin kami dan menghasilkan nomor resi/invoice otomatis.</p>
+      </div>
+
+      <form id="order-form" class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 space-y-6">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">1. Pilih Produk Percetakan *</label>
+            <select id="ord-product" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+              <option value="">Memuat daftar produk...</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">Ukuran / Spesifikasi *</label>
+            <input id="ord-spec" type="text" required placeholder="Contoh: Ukuran L, Warna Hitam / 3×1 Meter" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5 items-end">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">Jumlah (Qty) *</label>
+            <input id="ord-qty" type="number" min="1" value="1" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl px-4 py-3 flex items-center justify-between">
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-500">Estimasi Total Harga</span>
+              <span id="ord-total" class="text-xl font-extrabold text-blue-950">Rp 0</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-white text-blue-700 flex items-center justify-center shadow-sm"><i data-lucide="calculator" class="w-5 h-5"></i></div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">2. Upload File Desain</label>
+          <label for="ord-file" class="flex flex-col items-center justify-center border-2 border-dashed border-blue-300 bg-blue-50/40 hover:bg-blue-50 rounded-2xl py-7 px-4 cursor-pointer transition">
+            <div class="w-12 h-12 rounded-full bg-white text-orange-500 shadow flex items-center justify-center mb-2">
+              <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+            </div>
+            <span id="ord-file-label" class="text-sm font-bold text-blue-950">Klik untuk pilih file desain</span>
+            <span class="text-xs text-slate-500 mt-0.5">Mendukung JPG, PNG, PDF, AI, CDR (nama file tercatat di sistem & bisa dikirim lewat WhatsApp)</span>
+            <input id="ord-file" type="file" class="hidden" accept=".jpg,.jpeg,.png,.pdf,.ai,.cdr,.psd,.zip" />
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">3. Opsi Pengiriman *</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-ship="DIKIRIM KE RUMAH" class="ship-btn border-2 border-orange-500 bg-orange-50 text-orange-700 rounded-xl py-3 px-2 text-xs font-extrabold flex flex-col items-center gap-1">
+                <i data-lucide="truck" class="w-4 h-4"></i> DIKIRIM KE RUMAH
+              </button>
+              <button type="button" data-ship="AMBIL DI TOKO" class="ship-btn border border-slate-300 bg-white text-slate-600 rounded-xl py-3 px-2 text-xs font-bold flex flex-col items-center gap-1">
+                <i data-lucide="store" class="w-4 h-4"></i> AMBIL DI TOKO
+              </button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">4. Metode Pembayaran *</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-pay="BCA" class="pay-btn border-2 border-blue-900 bg-blue-50 text-blue-900 rounded-xl py-3 text-xs font-extrabold">BCA</button>
+              <button type="button" data-pay="Mandiri" class="pay-btn border border-slate-300 bg-white text-slate-600 rounded-xl py-3 text-xs font-bold">Mandiri</button>
+              <button type="button" data-pay="QRIS" class="pay-btn border border-slate-300 bg-white text-slate-600 rounded-xl py-3 text-xs font-bold">QRIS</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">Nama Lengkap *</label>
+            <input id="ord-name" type="text" required placeholder="Nama Anda" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1.5">Nomor WhatsApp *</label>
+            <input id="ord-phone" type="tel" required placeholder="0812xxxxxxxx" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">Alamat Lengkap Pengiriman / Catatan *</label>
+          <textarea id="ord-address" rows="2" required placeholder="Tulis alamat pengiriman lengkap (atau tulis 'Ambil di toko')" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+
+        <button id="ord-submit" type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-extrabold py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 transition">
+          <i data-lucide="send" class="w-5 h-5"></i> Kirim Pesanan Sekarang
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MODAL INVOICE SUKSES -->
+  <div id="invoice-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-blue-950">Pesanan Berhasil Terkirim!</h3>
+      <p class="text-xs text-slate-500 mt-1">Nomor Invoice Anda:</p>
+      <div id="inv-code" class="text-2xl font-extrabold text-orange-500 my-2 tracking-wider">INV-0000</div>
+      <div id="inv-summary" class="text-xs text-left bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1 text-slate-700 mb-5"></div>
+      <button onclick="document.getElementById('invoice-modal').classList.add('hidden')" class="w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-2.5 rounded-xl text-sm">Tutup</button>
+    </div>
+  </div>
+
+  <!-- WIDGET ONLINE CHAT -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <div id="chat-box" class="hidden mb-3 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-blue-900 text-white px-4 py-3 flex items-center justify-between">
+        <span class="font-bold text-sm flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Online Chat</span>
+        <button onclick="document.getElementById('chat-box').classList.add('hidden')" class="text-white/80 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 text-xs text-slate-600 space-y-3">
+        <p class="bg-slate-100 rounded-xl p-2.5">Halo! Ada yang bisa kami bantu seputar cetak banner, stiker, undangan, atau reklame?</p>
+        <a href="https://wa.me/6281234567890?text=Halo%20P.S%20Percetakan%20Sulang%2C%20saya%20ingin%20tanya%20produk%20cetak" target="_blank" class="block w-full text-center bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl transition">
+          Chat via WhatsApp
+        </a>
+      </div>
+    </div>
+    <button onclick="document.getElementById('chat-box').classList.toggle('hidden')" class="bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm px-4 py-3 rounded-full shadow-xl flex items-center gap-2 transition">
+      <i data-lucide="message-circle" class="w-5 h-5"></i> Online Chat
+    </button>
+  </div>
+
+  <footer class="bg-blue-950 text-blue-200 py-8 text-center text-xs">
+    <p class="font-bold text-white text-sm">P.S Percetakan Sulang</p>
+    <p class="mt-1">#PrintMudahDariRumah • © 2026 All Rights Reserved</p>
+  </footer>
+
+  <!-- FIREBASE SDK v10 (Real-Time Firestore) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCq9DKaKWPtJ6OYmyIi0S3jbJUmoe3qLfk",
+      authDomain: "ps-percetakan-sulang.firebaseapp.com",
+      projectId: "ps-percetakan-sulang",
+      storageBucket: "ps-percetakan-sulang.firebasestorage.app",
+      messagingSenderId: "361248874493",
+      appId: "1:361248874493:web:562eb7f067b633b22b8394",
+      measurementId: "G-VDYXGM08Y3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Pintasan rahasia menuju Halaman Admin: Ctrl + Shift + A
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        window.location.href = 'admin.html';
+      }
+    });
+
+    const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+    // ========== 1. SLIDER PROMOSI REAL-TIME (15 EFEK) ==========
+    let promoSlides = [
+      { url: "https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=1000&q=80", caption: "Cetak Cepat & Berkualitas — #PrintMudahDariRumah" }
+    ];
+    let promoEffect = "zoom-in";
+    let promoDuration = 4000;
+    let slideIndex = 0;
+    let slideTimer = null;
+
+    function renderPromoSlider() {
+      const box = document.getElementById('promo-box');
+      const dots = document.getElementById('promo-dots');
+      const caption = document.getElementById('promo-caption');
+      if (!promoSlides.length) return;
+
+      box.innerHTML = promoSlides.map((s, i) => `
+        <img src="${s.url}" alt="${s.caption || 'Promo'}" class="promo-slide fx-${promoEffect} ${i === 0 ? 'active' : ''}" />
+      `).join('');
+
+      dots.innerHTML = promoSlides.map((_, i) => `
+        <span class="h-2 rounded-full transition-all ${i === 0 ? 'w-6 bg-orange-400' : 'w-2 bg-white/50'}"></span>
+      `).join('');
+
+      caption.textContent = promoSlides[0].caption || 'Promo P.S Percetakan Sulang';
+      slideIndex = 0;
+
+      if (slideTimer) clearInterval(slideTimer);
+      if (promoSlides.length > 1) {
+        slideTimer = setInterval(() => {
+          const imgs = box.querySelectorAll('.promo-slide');
+          const dotEls = dots.querySelectorAll('span');
+          imgs[slideIndex]?.classList.remove('active');
+          dotEls[slideIndex]?.classList.replace('w-6', 'w-2');
+          dotEls[slideIndex]?.classList.replace('bg-orange-400', 'bg-white/50');
+
+          slideIndex = (slideIndex + 1) % promoSlides.length;
+
+          // Trigger reflow agar animasi selalu berulang
+          const next = imgs[slideIndex];
+          next.className = `promo-slide fx-${promoEffect}`;
+          void next.offsetWidth;
+          next.classList.add('active');
+
+          dotEls[slideIndex]?.classList.replace('w-2', 'w-6');
+          dotEls[slideIndex]?.classList.replace('bg-white/50', 'bg-orange-400');
+          caption.textContent = promoSlides[slideIndex].caption || 'Promo P.S Percetakan Sulang';
+        }, promoDuration);
+      }
+    }
+
+    onSnapshot(doc(db, 'settings', 'promo'), (snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        if (Array.isArray(data.images) && data.images.length) promoSlides = data.images;
+        if (data.effect) promoEffect = data.effect;
+        if (data.duration) promoDuration = Number(data.duration) * 1000;
+      }
+      renderPromoSlider();
+    });
+
+    // ========== 2. KATALOG PRODUK REAL-TIME (4 KATEGORI) ==========
+    let allProducts = [];
+    let currentCat = 'SEMUA';
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const select = document.getElementById('ord-product');
+      const filtered = currentCat === 'SEMUA' ? allProducts : allProducts.filter(p => p.category === currentCat);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm bg-white rounded-2xl border border-dashed border-slate-300">Belum ada produk di kategori <b>${currentCat}</b>. Silakan tambahkan dari Halaman Admin.</div>`;
+      } else {
+        grid.innerHTML = filtered.map(p => `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+            <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+              <img src="${p.image || 'https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=600&q=80'}" alt="${p.name}" class="w-full h-full object-cover" />
+              <span class="absolute top-2.5 left-2.5 bg-blue-900/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${p.category}</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-extrabold text-blue-950 text-base">${p.name}</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2 flex-1">${p.desc || ''}</p>
+              <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
+                <span class="font-extrabold text-orange-500 text-sm">${formatRp(p.price)}</span>
+                <button type="button" data-pick="${p.id}" class="pick-btn bg-blue-900 hover:bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">Pilih</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.pick-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            select.value = btn.dataset.pick;
+            updateTotal();
+            document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      const prevVal = select.value;
+      select.innerHTML = allProducts.length
+        ? allProducts.map(p => `<option value="${p.id}" data-price="${p.price}">${p.name} — ${formatRp(p.price)}</option>`).join('')
+        : `<option value="">Belum ada produk</option>`;
+      if (prevVal && allProducts.some(p => p.id === prevVal)) select.value = prevVal;
+      updateTotal();
+    }
+
+    onSnapshot(collection(db, 'products'), (snap) => {
+      allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderProducts();
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn bg-white text-slate-700 border border-slate-200 hover:border-blue-400 px-4 py-2 rounded-xl text-sm font-semibold transition';
+        });
+        btn.className = 'cat-btn bg-blue-900 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition';
+        renderProducts();
+      });
+    });
+
+    // ========== 3. FORMULIR PEMESANAN ONLINE ==========
+    let selectedShip = 'DIKIRIM KE RUMAH';
+    let selectedPay = 'BCA';
+    let selectedFileName = 'Belum ada file';
+
+    document.querySelectorAll('.ship-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedShip = btn.dataset.ship;
+        document.querySelectorAll('.ship-btn').forEach(b => {
+          b.className = 'ship-btn border border-slate-300 bg-white text-slate-600 rounded-xl py-3 px-2 text-xs font-bold flex flex-col items-center gap-1';
+        });
+        btn.className = 'ship-btn border-2 border-orange-500 bg-orange-50 text-orange-700 rounded-xl py-3 px-2 text-xs font-extrabold flex flex-col items-center gap-1';
+      });
+    });
+
+    document.querySelectorAll('.pay-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPay = btn.dataset.pay;
+        document.querySelectorAll('.pay-btn').forEach(b => {
+          b.className = 'pay-btn border border-slate-300 bg-white text-slate-600 rounded-xl py-3 text-xs font-bold';
+        });
+        btn.className = 'pay-btn border-2 border-blue-900 bg-blue-50 text-blue-900 rounded-xl py-3 text-xs font-extrabold';
+      });
+    });
+
+    document.getElementById('ord-file').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      selectedFileName = f ? f.name : 'Belum ada file';
+      document.getElementById('ord-file-label').textContent = f ? `File dipilih: ${f.name}` : 'Klik untuk pilih file desain';
+    });
+
+    function updateTotal() {
+      const select = document.getElementById('ord-product');
+      const qty = Math.max(1, Number(document.getElementById('ord-qty').value || 1));
+      const price = Number(select.selectedOptions[0]?.dataset.price || 0);
+      document.getElementById('ord-total').textContent = formatRp(price * qty);
+    }
+    document.getElementById('ord-product').addEventListener('change', updateTotal);
+    document.getElementById('ord-qty').addEventListener('input', updateTotal);
+
+    document.getElementById('order-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('ord-submit');
+      const prodSelect = document.getElementById('ord-product');
+      const prod = allProducts.find(p => p.id === prodSelect.value);
+      if (!prod) { alert('Belum ada produk yang dipilih.'); return; }
+
+      const qty = Math.max(1, Number(document.getElementById('ord-qty').value || 1));
+      const total = Number(prod.price) * qty;
+      const invoice = 'INV-' + Math.floor(100000 + Math.random() * 900000);
+
+      btn.disabled = true;
+      btn.textContent = 'Mengirim pesanan...';
+
+      try {
+        await addDoc(collection(db, 'orders'), {
+          invoice,
+          productName: prod.name,
+          category: prod.category,
+          spec: document.getElementById('ord-spec').value,
+          qty,
+          total,
+          fileName: selectedFileName,
+          shipping: selectedShip,
+          payment: selectedPay,
+          customerName: document.getElementById('ord-name').value,
+          customerPhone: document.getElementById('ord-phone').value,
+          address: document.getElementById('ord-address').value,
+          status: 'Menunggu Konfirmasi',
+          createdAt: serverTimestamp()
+        });
+
+        document.getElementById('inv-code').textContent = invoice;
+        document.getElementById('inv-summary').innerHTML = `
+          <div><b>Produk:</b> ${prod.name} (${qty}x)</div>
+          <div><b>Total:</b> ${formatRp(total)}</div>
+          <div><b>Pengiriman:</b> ${selectedShip}</div>
+          <div><b>Pembayaran:</b> ${selectedPay}</div>
+          <div><b>File:</b> ${selectedFileName}</div>
+        `;
+        document.getElementById('invoice-modal').classList.remove('hidden');
+        e.target.reset();
+        selectedFileName = 'Belum ada file';
+        document.getElementById('ord-file-label').textContent = 'Klik untuk pilih file desain';
+        updateTotal();
+      } catch (err) {
+        alert('Gagal mengirim pesanan: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="send" class="w-5 h-5"></i> Kirim Pesanan Sekarang`;
+        lucide.createIcons();
+      }
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
